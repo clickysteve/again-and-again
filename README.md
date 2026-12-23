@@ -8,6 +8,8 @@ of whatever you send it and does that up to 32 times, in rooms you can resize, t
 
 ![Again and Again](docs/again-and-again.png)
 
+**[Play with it in your browser](https://again-and-again.allmyfriendsaresynths.com)** · **[Read the manual (PDF)](docs/Again-and-Again-Manual.pdf)**
+
 It isn't a reverb with the feedback up. Every take is a whole new recording of the one before, and all of them stay on
 the shelf: jump back to take 3, let take 12 fade up through take 11, or drag take 20 into your project.
 
@@ -29,6 +31,8 @@ The passage is saved with your project. **Record** catches a new one.
 **Live** records nothing: what you play goes through every take at once, straight away. One or two takes is a small,
 coloured room. Twenty is a drone that follows your chords. Takes can be a fraction here, so *Just a Little Room*
 sits at 0.7.
+
+![Eighteen takes in a water tank tuned to D](docs/images/window-tank.png)
 
 ## Controls
 

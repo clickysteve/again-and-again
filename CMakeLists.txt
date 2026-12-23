@@ -67,8 +67,8 @@ if(APPLE)
     endif()
 endif()
 
-# ---------- on demand: cmake --build build --target EngineTests ProcessorTests Snapshot Render ----------
-foreach(tool IN ITEMS EngineTests:Tests/EngineTests.cpp ProcessorTests:Tests/ProcessorTests.cpp Snapshot:tools/ui-snapshot/Snapshot.cpp Render:tools/render/Render.cpp)
+# ---------- on demand: cmake --build build --target EngineTests ProcessorTests Snapshot Render Reference Art ----------
+foreach(tool IN ITEMS EngineTests:Tests/EngineTests.cpp ProcessorTests:Tests/ProcessorTests.cpp Snapshot:tools/ui-snapshot/Snapshot.cpp Render:tools/render/Render.cpp Reference:tools/manual/Reference.cpp Art:tools/manual/Art.cpp)
     string(REPLACE ":" ";" pair ${tool})
     list(GET pair 0 name)
     list(GET pair 1 file)

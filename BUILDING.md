@@ -56,3 +56,27 @@ git tag v0.1.0-beta.1 && git push origin v0.1.0-beta.1
 
 It needs Grid Theory's repository secrets: `MACOS_CERTS_P12`, `MACOS_CERTS_PASSWORD`, and either `NOTARY_KEY_P8`,
 `NOTARY_KEY_ID`, `NOTARY_ISSUER_ID` or `NOTARY_APPLE_ID`, `NOTARY_APP_PASSWORD`, `NOTARY_TEAM_ID`.
+
+## The manual and the web page
+
+`tools/manual/words.py` holds the words for both. The pictures in the PDF are drawn by the plugin's own code.
+
+```bash
+cmake --build build --target Art
+python3 tools/manual/build.py
+```
+
+That takes about 12 seconds and makes `docs/Again-and-Again-Manual.pdf`, `site/index.html`, `site/data.js` and the pictures.
+It needs Google Chrome for the PDF. `build.py --web` makes only the web page, and needs nothing but Python.
+Run it again after changing a place, a machine, a preset or the version number.
+
+To see the page: `python3 -m http.server --directory site`, then open localhost:8000. A push to `main` that touches `site/` or
+the PDF publishes it (`.github/workflows/pages.yml`).
+
+`site/engine.js` is a second copy of the room and tape sums, in JavaScript. If you change `RoomResponse.cpp` or
+`TapeEngine::nextTake`, change it too, then check that they still agree:
+
+```bash
+cmake --build build --target Reference
+tools/manual/parity.sh
+```
