@@ -64,4 +64,4 @@ assert all(t[3] in [p["name"] for p in presets] for t in tries)
 
 back = ["The rooms start from real acoustics: every low note a box-shaped room can hold, worked out one by one, with echoes off the walls above that. Each take really is played into the room and recorded again. Nothing is faked with a reverb and a fade.",
         "Real rooms are not boxes, and nobody has ever tuned a fridge to C minor. The rest is as honest as we could make it."]
-small = ["<b>Source, new versions and problems:</b> github.com/clickysteve/again-and-again", "By AMFAS, allmyfriendsaresynths.com. Built with JUCE. Not connected with Alvin Lucier or his estate. The words on the tape are not his."]
+small = ["<b>Source, new versions and problems:</b> github.com/clickysteve/again-and-again", "Copyright (C) 2026 AMFAS. Free software under the GNU AGPLv3: use it, change it and share it, but share your source under the same terms. Music you make with it is yours.", "By AMFAS, allmyfriendsaresynths.com. Built with JUCE. Not connected with Alvin Lucier or his estate. The words on the tape are not his."]

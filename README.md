@@ -13,6 +13,11 @@ of whatever you send it and does that up to 32 times, in rooms you can resize, t
 It isn't a reverb with the feedback up. Every take is a whole new recording of the one before, and all of them stay on
 the shelf: jump back to take 3, let take 12 fade up through take 11, or drag take 20 into your project.
 
+## Install
+
+macOS 12 or later, Apple silicon and Intel: download the `.pkg` from the [latest release](https://github.com/clickysteve/again-and-again/releases/latest),
+open it, then restart your DAW. It is signed and notarised. On Windows or Linux, [build it yourself](BUILDING.md); nobody has tried it there yet.
+
 ## Start here
 
 1. Put it on a track and play something. It starts recording at the first sound and catches **Passage** seconds.
@@ -68,5 +73,11 @@ Everything but the shelf and the scenery can be automated. There are 22 presets,
 - Bounces wait for the takes to be ready, and come out the same each time.
 
 How the rooms work, and where they cheat: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md). Building and releasing: [BUILDING.md](BUILDING.md).
+
+## Licence
+
+Copyright (C) 2026 AMFAS. Free software under the [GNU AGPLv3](LICENSE): use it, change it and share it, but share your source under the same terms. Music you make with it is yours.
+
+Built with [JUCE](https://juce.com) (AGPLv3) and [clap-juce-extensions](https://github.com/free-audio/clap-juce-extensions) (MIT). The web page's lettering is [Jost](site/fonts/OFL.txt) (OFL).
 
 Not affiliated with or endorsed by Alvin Lucier's estate. The words on the tape are not his.

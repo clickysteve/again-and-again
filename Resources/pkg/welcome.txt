@@ -2,3 +2,6 @@ Again and Again by AMFAS
 
 Installs the Audio Unit, VST3 and CLAP plugins into /Library/Audio/Plug-Ins.
 Restart your DAW afterwards. Then restart it again. (Once is fine.)
+
+Free software under the GNU AGPLv3. The source and the licence are at
+github.com/clickysteve/again-and-again
