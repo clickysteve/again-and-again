@@ -1,0 +1,106 @@
+# Again and Again: CI
+#
+# MANUAL ONLY, by choice, like Grid Theory. Do not add push or pull_request triggers unless asked.
+# Actions > build > Run workflow, or `gh workflow run build.yml`.
+# Linux and Windows always build; macOS only when its box is ticked.
+
+name: build
+
+on:
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: "Also build on macOS (uses the most minutes)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  JUCE_REF: "8.0.12"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  macos:
+    if: inputs.macos
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clone JUCE
+        run: git clone --depth 1 --branch "${JUCE_REF}" https://github.com/juce-framework/JUCE.git JUCE
+      - name: Configure
+        run: |
+          brew list ninja >/dev/null 2>&1 || brew install ninja
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build (copies the plugins into ~/Library, where auval looks)
+        run: cmake --build build --target AgainAndAgain_AU AgainAndAgain_VST3 AgainAndAgain_CLAP EngineTests ProcessorTests
+      # the realtime part is skipped: a shared runner can't measure time
+      - name: Tests
+        run: |
+          for part in rooms takes tuned walking bouncing live instep presets; do ./build/EngineTests "$part"; done
+          ./build/ProcessorTests
+      - name: auval
+        run: |
+          killall -9 AudioComponentRegistrar || true
+          auval -v aufx AgAg Amfs
+      - name: pluginval (VST3)
+        run: |
+          curl -fL "https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip" -o pluginval.zip
+          unzip -q pluginval.zip
+          ./pluginval.app/Contents/MacOS/pluginval --strictness-level 5 --skip-gui-tests --validate \
+            "build/AgainAndAgain_artefacts/Release/VST3/Again and Again.vst3"
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install JUCE dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libasound2-dev libjack-jackd2-dev libfreetype6-dev libx11-dev \
+            libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev \
+            libxrandr-dev libxrender-dev libwebkit2gtk-4.1-dev \
+            libcurl4-openssl-dev libgl1-mesa-dev mesa-common-dev xvfb
+      - name: Clone JUCE
+        run: git clone --depth 1 --branch "${JUCE_REF}" https://github.com/juce-framework/JUCE.git JUCE
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      # --parallel 2: at full width the runner runs out of memory
+      - name: Build
+        run: cmake --build build --target AgainAndAgain_VST3 AgainAndAgain_CLAP EngineTests --parallel 2
+      - name: Tests
+        run: for part in rooms takes tuned walking bouncing live instep presets; do ./build/EngineTests "$part"; done
+      - name: pluginval (VST3)
+        run: |
+          curl -fL "https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Linux.zip" -o pluginval.zip
+          unzip -q pluginval.zip
+          xvfb-run -a ./pluginval --strictness-level 5 --skip-gui-tests --validate \
+            "build/AgainAndAgain_artefacts/Release/VST3/Again and Again.vst3"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AgainAndAgain-Linux
+          path: |
+            build/AgainAndAgain_artefacts/Release/VST3
+            build/AgainAndAgain_artefacts/Release/CLAP
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clone JUCE
+        run: git clone --depth 1 --branch "${JUCE_REF}" https://github.com/juce-framework/JUCE.git JUCE
+      - name: Configure
+        run: cmake -B build -A x64
+      - name: Build
+        run: cmake --build build --config Release --target AgainAndAgain_VST3 AgainAndAgain_CLAP
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AgainAndAgain-Windows
+          path: |
+            build/AgainAndAgain_artefacts/Release/VST3
+            build/AgainAndAgain_artefacts/Release/CLAP

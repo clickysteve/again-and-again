@@ -1,0 +1,4 @@
+Again and Again by AMFAS
+
+Installs the Audio Unit, VST3 and CLAP plugins into /Library/Audio/Plug-Ins.
+Restart your DAW afterwards. Then restart it again. (Once is fine.)
